@@ -1,17 +1,30 @@
 @import "tailwindcss";
 
+html,
 body {
-  background: #05050f;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0528;
+}
+
+body {
   color: #f4f4f8;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
   background-color: rgb(167 139 250 / 0.45);
 }
 
-/* peeche ghumti hui rang-birangi roshni */
 @keyframes floatSlow {
   0%,
   100% {
@@ -22,7 +35,6 @@ body {
   }
 }
 
-/* message neeche se upar aata hai */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -34,7 +46,6 @@ body {
   }
 }
 
-/* badi heading ke rang dheere-dheere badalte hain */
 @keyframes shine {
   0% {
     background-position: 0% 50%;
