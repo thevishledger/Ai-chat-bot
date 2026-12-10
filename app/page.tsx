@@ -34,12 +34,13 @@ export default function Home() {
   const [chat, setChat] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(-1);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const chatBoxRef = useRef<HTMLElement>(null);
 
   // new message aaye to neeche scroll kar do
   useEffect(() => {
-    if (chat.length > 0 || loading) {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const box = chatBoxRef.current;
+    if (box) {
+      box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
     }
   }, [chat, loading]);
 
@@ -120,8 +121,11 @@ export default function Home() {
       </header>
 
       {/* chat wali jagah */}
-      <section className="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6">
-        <div className="mx-auto w-full max-w-3xl py-8">
+      <section
+        ref={chatBoxRef}
+        className="relative z-10 flex-1 overflow-y-auto px-4 sm:px-6"
+      >
+        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col py-8">
           {chat.length === 0 && !loading && (
             <div className="animate-fade-up pt-8 text-center sm:pt-16">
               <p className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1.5 font-mono text-[11px] font-bold tracking-[0.2em] text-violet-300 uppercase">
@@ -166,7 +170,7 @@ export default function Home() {
             </div>
           )}
 
-          <div className="flex flex-col gap-6">
+          <div className="mt-auto flex flex-col gap-6">
             {chat.map((message, index) =>
               message.role === "user" ? (
                 <div key={index} className="animate-fade-up flex justify-end">
@@ -243,7 +247,6 @@ export default function Home() {
               </div>
             )}
           </div>
-          <div ref={bottomRef} />
         </div>
       </section>
 
